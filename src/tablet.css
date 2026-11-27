@@ -1,0 +1,423 @@
+/* The host applies this only to Chess.com Events. Nothing here creates chess data. */
+body.board-layout.events-redesign .game-sidebar-stream:has(#chess-stage-volume) { position: relative !important; }
+#chess-stage-volume {
+  position: absolute; top: 8px; right: 8px; z-index: 100;
+  display: flex; align-items: center; gap: 6px; height: 34px;
+  padding: 0 9px 0 5px; border: 1px solid rgba(197, 220, 190, .35);
+  border-radius: 8px; background: rgba(15, 22, 17, .9);
+  color: #edf2e9; font: 600 12px 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  opacity: 0; pointer-events: none; transform: translateY(-4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.game-sidebar-stream:hover #chess-stage-volume,
+#chess-stage-volume:focus-within { opacity: 1; pointer-events: auto; transform: translateY(0); }
+@media (hover: none) {
+  #chess-stage-volume { opacity: 1; pointer-events: auto; transform: none; }
+  #chess-stage-volume:not(:focus-within) input,
+  #chess-stage-volume:not(:focus-within) output { display: none; }
+}
+#chess-stage-volume button {
+  display: grid; place-items: center; width: 26px; height: 26px;
+  padding: 3px; border: 0; border-radius: 5px; background: transparent;
+  color: #edf2e9; cursor: pointer;
+}
+#chess-stage-volume button:hover, #chess-stage-volume button:focus-visible { background: #394b3d; outline: 1px solid #b6d39e; }
+#chess-stage-volume button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#chess-stage-volume button.muted { color: #8c9a8c; }
+#chess-stage-volume input { width: 82px; margin: 0; cursor: pointer; accent-color: #b6d39e; }
+#chess-stage-volume output { min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 1280px) and (min-height: 700px) {
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) {
+    --cs-canvas: #121813;
+    --cs-panel: #1b221d;
+    --cs-surface: #242d26;
+    --cs-border: #39463a;
+    --cs-text: #edf2e9;
+    --cs-muted: #a8b6a7;
+    --cs-accent: #b6d39e;
+    --cs-player-width: clamp(150px, 10vw, 190px);
+    --cs-sidebar-width: clamp(460px, 34vw, 670px);
+    --cs-ad-width: 176px;
+    --cs-board-size: max(300px, min(calc(100vh - 24px), calc(100vw - var(--cs-player-width) - var(--cs-sidebar-width) - var(--cs-ad-width) - 112px)));
+    --boardHeight: var(--cs-board-size);
+    --boardWidth: var(--cs-board-size);
+    --boardControlsHeight: var(--cs-board-size);
+    --boardLayoutChessboardBoardMargin: 0;
+    display: grid !important;
+    grid-template-columns: [left-gutter] 0px [extra-left] var(--cs-player-width) [board-layout] calc(var(--cs-board-size) + 74px) [sidebar] minmax(var(--cs-sidebar-width), 1fr) [ad] var(--cs-ad-width) [right-gutter] 0px [videos] 0px [extraneous-dom] 0px !important;
+    grid-template-rows: [top] calc(100vh - 24px) [bottom] 0px !important;
+    padding: 12px !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    background: var(--cs-canvas) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout):not(:has(#sidebar-ad)) { --cs-ad-width: 0px; }
+  html.chess-stage-tablet.chess-stage-fullscreen body.board-layout.events-redesign:not(.standard-layout) {
+    --cs-sidebar-width: clamp(410px, 29vw, 560px);
+  }
+
+  /* Navigation stays available outside tablet view and in the app toolbar. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .board-layout-nav { display: none !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-main { min-width: 0 !important; height: calc(100vh - 24px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-chessboard {
+    display: grid !important;
+    grid-template-columns: [evaluation] 42px [pieces] 0px [board] var(--cs-board-size) [board-controls] 32px !important;
+    width: calc(var(--cs-board-size) + 74px) !important;
+    height: var(--cs-board-size) !important;
+    margin: 0 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-chessboard wc-chess-board {
+    width: var(--cs-board-size) !important;
+    height: var(--cs-board-size) !important;
+    margin: 0 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-evaluation { height: var(--cs-board-size) !important; width: 32px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-evaluation wc-evaluation-bar { margin-left: 0 !important; width: 32px !important; flex: 0 0 32px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-player-top,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-player-bottom {
+    left: calc(-1 * var(--cs-player-width)) !important;
+    width: calc(var(--cs-player-width) - 12px) !important;
+    height: calc(var(--cs-board-size) / 2) !important;
+    margin: 0 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-player-top { top: 0 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-player-bottom { top: calc(var(--cs-board-size) / 2) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-component { width: 100% !important; height: 100% !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-player { width: calc(100% - 38px) !important; max-width: none !important; align-self: flex-start !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-pieces { right: 1px !important; transform: scale(1.45); }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-player-top .player-pieces { transform-origin: top right; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-player-bottom .player-pieces { transform-origin: bottom right; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-details { width: 100% !important; max-width: 100% !important; overflow: visible !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-name, html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-name-name {
+    font-size: clamp(21px, 1.3vw, 26px) !important; line-height: 1.15 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-name { width: 100% !important; white-space: normal !important; overflow: visible !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-name-name { display: block !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-rating {
+    font-size: clamp(24px, 1.45vw, 29px) !important; line-height: 1.25 !important;
+    font-weight: 600 !important; font-variant-numeric: tabular-nums;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-current-score {
+    font-size: clamp(21px, 1.4vw, 27px) !important; line-height: 1.2 !important;
+    font-weight: 600 !important; font-variant-numeric: tabular-nums; color: var(--cs-muted) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-clock { width: 100% !important; height: 76px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-value { font-size: clamp(29px, 2.15vw, 42px) !important; line-height: 1.1 !important; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-clock,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-clock .clock-value { opacity: 1 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-black .clock-value { color: #fff !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-white .clock-value { color: #1a1a1a !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-top .clock-result { bottom: 100% !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-bottom .clock-result { top: 100% !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-clock .clock-bar {
+    left: 5px !important; right: 5px !important; width: auto !important; border-radius: 3px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-top .clock-bar { top: auto !important; bottom: 4px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-bottom .clock-bar { top: 4px !important; bottom: auto !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-sidebar { min-width: 0 !important; height: calc(100vh - 24px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container { min-width: 0 !important; width: 100% !important; }
+  /* Keep the display focused on the game; the full navigation returns when tablet mode is off. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(.game-sidebar-tab-moves-component) > .board-tab-container-component,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-component:has(> .game-sidebar-tab-moves-component) > .game-sidebar-tab-tabs { display: none !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .sidebar-header-text { font-size: 18px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .board-tab-container-component button,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .underlined-tabs-component button { font-size: 17px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-info,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-toggle { font-size: 15px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-footer-component { min-height: 58px !important; flex-basis: 58px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-footer-component button { min-width: 40px !important; min-height: 40px !important; }
+
+  /* Fill the game panel with the engine, accuracy, graph, and current move rows. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-component {
+    grid-template-areas: "evaluation" "review" "moves" !important;
+    grid-template-rows: minmax(170px, .9fr) minmax(180px, .95fr) minmax(220px, 1.2fr) !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    min-height: 0 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-evaluation {
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 0 12px 8px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-bar {
+    min-height: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-info,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-toggle,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-toggle .switch-group-label {
+    font-size: clamp(16px, 1.05vw, 20px) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-engine-lines {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-lines {
+    display: grid !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+    height: 100% !important;
+    padding: 0 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-component {
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 7px 30px 7px 0 !important;
+    font-size: clamp(20px, 1.4vw, 27px) !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-component:nth-child(n+3) { display: none !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-score,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-node { font-size: inherit !important; line-height: inherit !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-score { width: auto !important; min-width: 72px !important; padding: 2px 7px !important; margin-right: 8px !important; }
+
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-review {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 0 12px 10px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-component { flex: 0 0 45% !important; min-height: 0 !important; padding: 6px 0 10px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-component { height: 100% !important; min-height: 0 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-value { font-size: clamp(38px, 2.9vw, 56px) !important; line-height: 1 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-label { font-size: clamp(16px, 1vw, 19px) !important; line-height: 1.2 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score { width: auto !important; min-width: max-content !important; padding: 0 12px !important; flex: 0 0 auto !important; font-size: clamp(16px, 1.2vw, 23px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .events-game-arc-chart { flex: 1 1 0 !important; min-height: 0 !important; padding: 0 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-arc-chart-chart,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-arc-chart-arc,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .highcharts-container,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .highcharts-root { width: 100% !important; height: 100% !important; }
+
+  /* Keep the site's scrollable history and reserve room for the opening. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list {
+    container-type: size; box-sizing: border-box !important; min-height: 0 !important; overflow-y: auto !important; overflow-x: hidden !important;
+    padding: 0 12px 12px !important; scrollbar-width: none; scroll-padding-top: 44px; scroll-padding-bottom: 12px; scroll-snap-type: y mandatory;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list::-webkit-scrollbar { display: none; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list > div,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) wc-events-move-list,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) wc-events-move-list > div {
+    display: block !important; width: 100% !important; height: auto !important; overflow: visible !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .events-move-list-wrapper-opening {
+    position: sticky !important; top: 0 !important; z-index: 3 !important; height: 44px !important;
+    box-sizing: border-box !important; background: var(--cs-panel) !important; padding-bottom: 4px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .eco-opening-panel {
+    height: 40px !important; align-items: center !important; border-radius: 8px !important; background: var(--cs-surface) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .eco-opening-name {
+    font-size: clamp(15px, .95vw, 18px) !important; line-height: 20px !important;
+    white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row[data-whole-move-number] {
+    height: max(48px, calc((100cqh - 60px) / 3)) !important;
+    box-sizing: border-box !important;
+    line-height: normal !important;
+    scroll-snap-align: start;
+    font-size: clamp(31px, 2.3vw, 44px) !important;
+    padding: 0 12px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .main-line-ply {
+    top: 3px !important; bottom: auto !important; height: calc(100% - 24px) !important;
+    line-height: normal !important;
+    font-size: inherit !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .white-move { left: 22% !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .black-move { left: 57% !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .time-white,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .time-black {
+    display: block !important; position: absolute !important; top: auto !important; right: auto !important;
+    bottom: 4px !important; width: auto !important; height: auto !important; padding: 0 !important;
+    color: #bdcbbd !important; font-size: clamp(13px, .85vw, 16px) !important; line-height: 1.15 !important;
+    white-space: nowrap !important; font-variant-numeric: tabular-nums;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .time-white { left: calc(22% + 20px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .time-black { left: calc(57% + 20px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .time-white::after,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .time-black::after { display: none !important; }
+  /* A dash makes a missing source time explicit until Chess.com supplies it. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list:has(.time-white, .time-black) .move-list-row:has(.white-move[data-node]):not(:has(.time-white:not(:empty)))::before,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list:has(.time-white, .time-black) .move-list-row:has(.black-move[data-node]):not(:has(.time-black:not(:empty)))::after {
+    content: "—" !important; display: block !important; position: absolute !important;
+    top: auto !important; right: auto !important; bottom: 4px !important; width: auto !important; height: auto !important; padding: 0 !important;
+    color: #9daf9d !important; font: 600 clamp(13px, .85vw, 16px)/1.15 "Segoe UI", sans-serif !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list:has(.time-white, .time-black) .move-list-row:has(.white-move[data-node]):not(:has(.time-white:not(:empty)))::before { left: calc(22% + 20px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-move-list:has(.time-white, .time-black) .move-list-row:has(.black-move[data-node]):not(:has(.time-black:not(:empty)))::after { left: calc(57% + 20px) !important; }
+
+  /* Broadcast-inspired framing, without changing the user's board or pieces. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-chessboard wc-chess-board {
+    box-shadow: 0 7px 28px rgba(0, 0, 0, .28), 0 0 0 1px rgba(229, 239, 222, .16) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) #board-layout-evaluation wc-evaluation-bar {
+    box-shadow: 0 0 0 1px rgba(217, 229, 214, .15) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-component,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container {
+    font-family: "Segoe UI", sans-serif !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-avatar {
+    border-radius: 10px !important;
+    box-shadow: 0 0 0 2px rgba(182, 211, 158, .4), 0 5px 16px rgba(0, 0, 0, .28) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-name,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-name-name { color: var(--cs-text) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-rating { color: var(--cs-muted) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .player-clock {
+    border-radius: 9px !important;
+    box-shadow: inset 0 0 0 1px rgba(188, 212, 185, .22), 0 5px 16px rgba(0, 0, 0, .2) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-black { background: #202a22 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-white { background: #eff2ea !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .clock-player-turn {
+    outline: 2px solid rgba(182, 211, 158, .75) !important;
+    outline-offset: 2px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container {
+    background: var(--cs-panel) !important;
+    border: 1px solid var(--cs-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .sidebar-header-component {
+    background: #202a22 !important;
+    border-bottom: 1px solid var(--cs-border) !important;
+    border-radius: 11px 11px 0 0 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .sidebar-header-text { color: var(--cs-text) !important; font-weight: 700 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .board-tab-container-component {
+    padding: 4px 8px !important;
+    gap: 4px !important;
+    background: #171e19 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .board-tab-item-component { border-radius: 8px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .board-tab-item-active { background: #314034 !important; color: #e4f1dc !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-tabs {
+    margin: 0 12px !important;
+    border-bottom: 1px solid var(--cs-border) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .underlined-tabs-button[aria-selected="true"] { color: var(--cs-accent) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-info,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-evaluation-toggle { color: var(--cs-muted) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-lines { gap: 6px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-component {
+    padding: 6px 30px 6px 8px !important;
+    background: var(--cs-surface) !important;
+    border: 1px solid #344137 !important;
+    border-radius: 8px !important;
+    color: #d8e0d6 !important;
+    align-content: center !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-score { border-radius: 5px !important; font-weight: 700 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-component {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-white { background: #edf1e9 !important; color: #1d2820 !important; border-color: #edf1e9 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-black { background: #27322a !important; color: #f3f6ef !important; border-color: #647469 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score-label { letter-spacing: .035em !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .accuracy-score { color: var(--cs-muted) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .events-game-arc-chart,
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-arc-chart-arc { border-radius: 8px !important; overflow: hidden !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) wc-events-move-list > div { display: flex !important; flex-direction: column !important; gap: 8px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row[data-whole-move-number] {
+    height: max(48px, calc((100cqh - 60px) / 3)) !important;
+    flex: 0 0 max(48px, calc((100cqh - 60px) / 3)) !important;
+    border: 1px solid #364338 !important;
+    border-radius: 9px !important;
+    background: var(--cs-surface) !important;
+    color: #9daf9d !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .move-list-row .node-highlight-content.selected {
+    background: #526a4c !important;
+    border-radius: 5px !important;
+    display: inline-flex !important; align-items: center !important;
+    height: auto !important; line-height: 1.12 !important; padding: 2px 8px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-footer-component {
+    background: #171e19 !important;
+    border-top: 0 !important;
+    border-radius: 0 0 11px 11px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-footer-component button { border-radius: 7px !important; }
+
+  /* Keep the broadcast itself at 16:9 while leaving room for the game data. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-stream {
+    width: min(calc(100% - 24px), 53.333vh) !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    margin: 7px auto !important;
+    align-self: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    background: #090d0a !important;
+    border: 1px solid #344137 !important;
+    border-radius: 9px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-stream .stream-iframe {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .game-sidebar-tab-component { min-height: 0 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .game-sidebar-tab-moves-component {
+    grid-template-rows: minmax(115px, .8fr) minmax(115px, .75fr) minmax(220px, 1.45fr) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .game-sidebar-evaluation-bar {
+    min-height: 34px !important;
+    flex-basis: 34px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .evaluation-lines-lines { gap: 4px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .evaluation-lines-component {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+    font-size: clamp(17px, 1.15vw, 22px) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .accuracy-component { flex-basis: 52% !important; padding: 2px 0 6px !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .accuracy-score-value { font-size: clamp(28px, 1.8vw, 35px) !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .accuracy-score-label { font-size: 13px !important; line-height: 1.1 !important; }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-container:has(> .game-sidebar-stream) .move-list-row[data-whole-move-number] { font-size: clamp(25px, calc(29cqh - 44px), 36px) !important; }
+
+  /* Let Chess.com's expand arrow wrap and scroll its analysis, then collapse normally. */
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-tab-moves-component:has(.evaluation-lines-open) {
+    grid-template-rows: minmax(0, 1.65fr) minmax(0, .75fr) minmax(0, 1.15fr) !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-lines:has(.evaluation-lines-open) {
+    display: flex !important; flex-direction: column !important; overflow-y: auto !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-lines:has(.evaluation-lines-open) .evaluation-lines-component {
+    height: auto !important; flex: 0 0 42px !important;
+  }
+  html.chess-stage-tablet body.board-layout.events-redesign:not(.standard-layout) .evaluation-lines-lines:has(.evaluation-lines-open) .evaluation-lines-open {
+    flex: 1 1 0 !important; min-height: 58px !important; max-height: 100% !important;
+    white-space: normal !important; text-overflow: clip !important; overflow-y: auto !important;
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 700px) {
+  html.chess-stage-tablet.chess-stage-fullscreen body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-footer-component { padding-right: 165px !important; }
+}

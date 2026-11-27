@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+  <title>Chess Stage</title>
+</head>
+<body>
+  <header>
+    <img src="icon.svg" alt="" width="38" height="38">
+    <div><h1>Chess Stage</h1><p class="eyebrow">EVENT DISPLAY</p></div>
+  </header>
+  <main>
+    <div class="setting">
+      <div><h2>Tablet view</h2><p>Large, readable game layouts</p></div>
+      <label class="switch"><input id="enabled" type="checkbox" aria-label="Enable tablet view"><span></span></label>
+    </div>
+    <p id="status" class="status" aria-live="polite">Loading settings…</p>
+    <a class="button" href="https://www.chess.com/events" target="_blank" rel="noopener noreferrer">Browse Chess.com events <span aria-hidden="true">↗</span></a>
+    <p class="tip">Open an event game and press <kbd>F11</kbd> for full screen. Bookmark games to return quickly.</p>
+  </main>
+</body>
+</html>

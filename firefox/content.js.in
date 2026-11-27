@@ -1,0 +1,43 @@
+(() => {
+  'use strict';
+  if (window.top !== window) return;
+
+__CHESS_STAGE_SHARED_CORE__
+
+  let enabled = true;
+  function applyState() {
+    if (!document.documentElement) return;
+    document.documentElement.classList.toggle('chess-stage-tablet', enabled);
+    document.documentElement.classList.toggle('chess-stage-fullscreen', enabled && !!window.fullScreen);
+    resizeGraphs();
+    watchMoveList();
+    if (enabled) {
+      scheduleMoveVisibility();
+      scheduleClockRecovery();
+    }
+  }
+
+  browser.storage.local.get({ tabletEnabled: true }).then(settings => {
+    enabled = settings.tabletEnabled !== false;
+    applyState();
+  }).catch(() => applyState());
+
+  browser.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.tabletEnabled) {
+      enabled = changes.tabletEnabled.newValue !== false;
+      applyState();
+    }
+  });
+
+  new MutationObserver(records => {
+    if (records.some(record => [...record.addedNodes].some(node => node.nodeType === 1 &&
+        (node.matches('.events-game-arc-chart, svg.highcharts-root') || node.querySelector('.events-game-arc-chart, svg.highcharts-root'))))) resizeGraphs();
+    watchMoveList();
+    if (records.some(record => (record.target.nodeType === 1 && record.target.closest('.game-sidebar-footer-component')) ||
+        [...record.addedNodes].some(node => node.nodeType === 1 &&
+          (node.matches('.game-sidebar-footer-component') || node.querySelector('.game-sidebar-footer-component'))))) scheduleClockRecovery();
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', applyState);
+  document.addEventListener('fullscreenchange', applyState);
+  watchMoveList();
+})();

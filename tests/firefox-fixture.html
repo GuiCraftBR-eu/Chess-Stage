@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Chess Stage Firefox fixture</title>
+<link rel="stylesheet" href="../build/firefox-extension/tablet.css">
+<link rel="stylesheet" href="../build/firefox-extension/firefox.css">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; font-family: sans-serif; color: white; }
+  #board-layout-main { grid-column: board-layout; position: relative; }
+  #board-layout-chessboard { position: relative; }
+  wc-chess-board { display: block; background: repeating-conic-gradient(#79756f 0% 25%,#ddd9d2 0% 50%) 0 0 / 25% 25%; }
+  #board-layout-sidebar { grid-column: sidebar; }
+  .game-sidebar-container { display:flex; flex-direction:column; height:100%; }
+  .sidebar-header-component { padding:12px; flex:0 0 50px; }
+  .game-sidebar-tab-component { flex:1 1 auto; min-height:0; }
+  .game-sidebar-tab-moves-component { display:grid; height:100%; }
+  .game-sidebar-tab-moves-evaluation { grid-area:evaluation; display:flex; flex-direction:column; }
+  .game-sidebar-tab-moves-review { grid-area:review; }
+  .game-sidebar-tab-moves-move-list { grid-area:moves; }
+  .game-sidebar-footer-component { display:flex; align-items:center; padding:0 12px; }
+  .accuracy-component { display:flex; gap:10px; } .accuracy-score-component { display:grid; place-content:center; }
+  .events-game-arc-chart { background:linear-gradient(#4e4e4e 50%,white 50%); }
+  .evaluation-lines-component { overflow:hidden; } .move-list-row { position:relative; }
+  .main-line-ply { position:absolute; color:#e5ebe1; font-weight:700; }
+  #test-result { position:fixed; top:10px; left:10px; z-index:9999; max-width:200px; padding:8px; color:white; background:#173720; font-size:13px; }
+</style>
+<script>
+  window.browser = { storage: { local: { get: () => Promise.resolve({tabletEnabled:true}) }, onChanged: { addListener: f => window.applyTestSetting = f } } };
+</script></head><body class="board-layout events-redesign">
+<div id="test-result">Testing…</div>
+<div id="board-layout-main"><div id="board-layout-chessboard"><wc-chess-board></wc-chess-board></div></div>
+<div id="board-layout-sidebar"><div class="game-sidebar-container">
+  <div class="sidebar-header-component"><span class="sidebar-header-text">Test Championship</span></div>
+  <div class="game-sidebar-stream"><div class="stream-iframe" style="background:#101712;color:#a9c7a2;display:grid;place-items:center">16:9 BROADCAST</div></div>
+  <div class="game-sidebar-tab-component"><div class="game-sidebar-tab-moves-component">
+    <div class="game-sidebar-tab-moves-evaluation"><div class="game-sidebar-evaluation-bar">Analysis · Stockfish</div><div class="game-sidebar-evaluation-engine-lines"><div class="evaluation-lines-lines"><div class="evaluation-lines-component">+0.20 &nbsp; 24. Re1 Rb8</div><div class="evaluation-lines-component">+0.10 &nbsp; 24. Rd1 Bb7</div><div class="evaluation-lines-component">third line</div></div></div></div>
+    <div class="game-sidebar-tab-moves-review"><div class="accuracy-component"><div class="accuracy-score-component accuracy-score-white"><b class="accuracy-score-value">98.0</b><span class="accuracy-score-label">Accuracy</span></div><div class="accuracy-score-component accuracy-score-black"><b class="accuracy-score-value">99.3</b><span class="accuracy-score-label">Accuracy</span></div></div><div class="events-game-arc-chart"></div></div>
+    <div class="game-sidebar-tab-moves-move-list"><div><div class="events-move-list-wrapper-opening"><div class="eco-opening-panel"><span class="eco-opening-name">Ruy López Opening</span></div></div><wc-events-move-list><div>
+      <div class="main-line-row move-list-row" data-whole-move-number="23">23.<div data-node="0-44" class="node white-move main-line-ply"><span class="node-highlight-content">Re1</span></div><div data-node="0-45" class="node black-move main-line-ply"><span class="node-highlight-content">g5</span></div><div class="time-white">1m 29s</div><div class="time-black">7m 29s</div></div>
+      <div class="main-line-row move-list-row" data-whole-move-number="24">24.<div data-node="0-46" class="node white-move main-line-ply"><span class="node-highlight-content">c3</span></div><div data-node="0-47" class="node black-move main-line-ply"><span class="node-highlight-content">Kd7</span></div><div class="time-white">16m 6s</div><div class="time-black">13m 31s</div></div>
+      <div class="main-line-row move-list-row" data-whole-move-number="25">25.<div data-node="0-48" class="node white-move main-line-ply"><span class="node-highlight-content">Nc5+</span></div><div data-node="0-49" class="node black-move main-line-ply"><span class="node-highlight-content selected">Bxc5</span></div><div class="time-white">6m 3s</div><div class="time-black">11.0s</div></div>
+    </div></wc-events-move-list></div></div>
+  </div></div><div class="game-sidebar-footer-component"><button aria-label="Reload Board">↻</button></div>
+</div></div>
+<script src="../build/firefox-extension/content.js"></script>
+<script>
+window.addEventListener('load', () => {
+  const list=document.querySelector('.game-sidebar-tab-moves-move-list');
+  const video=document.querySelector('.game-sidebar-stream').getBoundingClientRect();
+  const lines=[...document.querySelectorAll('.evaluation-lines-component')].filter(x=>getComputedStyle(x).display!=='none').length;
+  const checks=[['tablet enabled',document.documentElement.classList.contains('chess-stage-tablet')],['Firefox :has()',CSS.supports('selector(:has(*))')],['16:9 stream',Math.abs(video.width/video.height-16/9)<.02],['two engine lines',lines===2],['three move rows',list.querySelectorAll('.move-list-row').length===3]];
+  window.applyTestSetting({tabletEnabled:{newValue:false}},'local');
+  checks.push(['toggle off',!document.documentElement.classList.contains('chess-stage-tablet')]);
+  window.applyTestSetting({tabletEnabled:{newValue:true}},'local');
+  checks.push(['toggle on',document.documentElement.classList.contains('chess-stage-tablet')]);
+  document.querySelector('#test-result').textContent=checks.map(([name,ok])=>(ok?'PASS ':'FAIL ')+name).join(' · ');
+});
+</script></body></html>

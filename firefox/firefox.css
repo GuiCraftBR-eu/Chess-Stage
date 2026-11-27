@@ -1,0 +1,6 @@
+/* The desktop app reserves this space for its own exit button; Firefox uses F11. */
+@media (min-width: 1600px) and (min-height: 700px) {
+  html.chess-stage-tablet.chess-stage-fullscreen body.board-layout.events-redesign:not(.standard-layout) .game-sidebar-footer-component {
+    padding-right: 0 !important;
+  }
+}
