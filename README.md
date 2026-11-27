@@ -20,8 +20,9 @@ Firefox 140 or newer.
 
 ## Windows app
 
-1. Open `Chess Stage.exe` from the `dist/Chess Stage` folder. Keep the DLL files
-   beside the executable. Windows needs the Microsoft Edge WebView2 Runtime.
+1. Extract the Windows ZIP and open `Chess Stage.exe` inside the extracted
+   folder. Keep the DLL files beside the executable. Windows needs the Microsoft
+   Edge WebView2 Runtime. If building from source, find it in `dist/Chess Stage`.
 2. Choose **SIGN IN** and sign in directly on Chess.com. This app has its own
    browser profile, separate from Firefox or other browsers. You may be asked to
    sign in again even if you are already signed in elsewhere.
