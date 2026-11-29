@@ -18,6 +18,13 @@ screen. The desktop app's Windows audio slider is not available in the browser;
 use the broadcast player's own volume controls instead. The extension requires
 Firefox 140 or newer.
 
+Both versions show a running move timer beside the active player's clock. The
+timer is light for White and dark for Black. When the complete move history is
+available, Chess Stage estimates the time already spent on the current move;
+this assumes that both players started with the same clock. If history is
+missing or the clocks appear unequal, the timer may count only from when the
+game was opened. Finished moves show Chess.com's recorded times when available.
+
 ## Windows app
 
 1. Extract the Windows ZIP and open `Chess Stage.exe` inside the extracted

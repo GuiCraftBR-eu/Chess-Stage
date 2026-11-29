@@ -293,6 +293,9 @@ namespace ChessStage
                 script = script.Replace("__TABLET_ENABLED__", "true");
                 script = script.Replace("__INITIAL_VOLUME__", broadcastVolume.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(script);
+                string timer = ReadResource("ChessStage.desktop-timer.js");
+                timer = timer.Replace("__TIMER_CSS__", new JavaScriptSerializer().Serialize(ReadResource("ChessStage.desktop-timer.css")));
+                await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(timer);
                 audioTimer.Start();
                 Navigate(initialUrl);
             }

@@ -16,7 +16,9 @@ $refs = @('System.dll', 'System.Core.dll', 'System.Drawing.dll', 'System.Windows
 $arguments = @('/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/utf8output',
     ('/out:' + (Join-Path $out 'Chess Stage.exe')),
     ('/resource:' + (Join-Path $root 'src\tablet.css') + ',ChessStage.tablet.css'),
-    ('/resource:' + (Join-Path $root 'src\bootstrap.js') + ',ChessStage.bootstrap.js'))
+    ('/resource:' + (Join-Path $root 'src\bootstrap.js') + ',ChessStage.bootstrap.js'),
+    ('/resource:' + (Join-Path $root 'src\desktop-timer.js') + ',ChessStage.desktop-timer.js'),
+    ('/resource:' + (Join-Path $root 'src\desktop-timer.css') + ',ChessStage.desktop-timer.css'))
 $arguments += $refs | ForEach-Object { '/reference:' + $_ }
 $arguments += Join-Path $root 'src\Program.cs'
 $arguments += Join-Path $root 'src\AudioVolume.cs'

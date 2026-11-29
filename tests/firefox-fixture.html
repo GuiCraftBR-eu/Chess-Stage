@@ -5,6 +5,12 @@
 <style>
   * { box-sizing: border-box; } body { margin: 0; font-family: sans-serif; color: white; }
   #board-layout-main { grid-column: board-layout; position: relative; }
+  #board-layout-player-top, #board-layout-player-bottom { position: absolute; }
+  .player-component { display: flex; flex-direction: column; }
+  #board-layout-player-top .player-component { justify-content: flex-end; }
+  #board-layout-player-bottom .player-component { justify-content: flex-start; }
+  .player-clock { position: relative; display: grid; place-items: center; border-radius: 9px; background:#26372b; }
+  .clock-white { background: #e5ebe1; }
   #board-layout-chessboard { position: relative; }
   wc-chess-board { display: block; background: repeating-conic-gradient(#79756f 0% 25%,#ddd9d2 0% 50%) 0 0 / 25% 25%; }
   #board-layout-sidebar { grid-column: sidebar; }
@@ -26,7 +32,10 @@
   window.browser = { storage: { local: { get: () => Promise.resolve({tabletEnabled:true}) }, onChanged: { addListener: f => window.applyTestSetting = f } } };
 </script></head><body class="board-layout events-redesign">
 <div id="test-result">Testing…</div>
-<div id="board-layout-main"><div id="board-layout-chessboard"><wc-chess-board></wc-chess-board></div></div>
+<div id="board-layout-main">
+<div id="board-layout-player-top"><div class="player-component"><span class="player-clock clock-black clock-top"><span class="clock-value">1:18:28</span></span></div></div>
+<div id="board-layout-player-bottom"><div class="player-component"><span class="player-clock clock-white clock-bottom clock-player-turn"><span class="clock-value">1:28:29</span></span></div></div>
+<div id="board-layout-chessboard"><wc-chess-board></wc-chess-board></div></div>
 <div id="board-layout-sidebar"><div class="game-sidebar-container">
   <div class="sidebar-header-component"><span class="sidebar-header-text">Test Championship</span></div>
   <div class="game-sidebar-stream"><div class="stream-iframe" style="background:#101712;color:#a9c7a2;display:grid;place-items:center">16:9 BROADCAST</div></div>
@@ -41,6 +50,7 @@
   </div></div><div class="game-sidebar-footer-component"><button aria-label="Reload Board">↻</button></div>
 </div></div>
 <script src="../build/firefox-extension/content.js"></script>
+<script src="../build/firefox-extension/live-timer.js"></script>
 <script>
 window.addEventListener('load', () => {
   const list=document.querySelector('.game-sidebar-tab-moves-move-list');
@@ -51,6 +61,7 @@ window.addEventListener('load', () => {
   checks.push(['toggle off',!document.documentElement.classList.contains('chess-stage-tablet')]);
   window.applyTestSetting({tabletEnabled:{newValue:true}},'local');
   checks.push(['toggle on',document.documentElement.classList.contains('chess-stage-tablet')]);
+  setTimeout(() => { document.querySelector('#test-result').textContent += document.querySelector('.clock-white .chess-stage-turn-timer') ? ' · PASS live timer' : ' · FAIL live timer'; }, 650);
   document.querySelector('#test-result').textContent=checks.map(([name,ok])=>(ok?'PASS ':'FAIL ')+name).join(' · ');
 });
 </script></body></html>
